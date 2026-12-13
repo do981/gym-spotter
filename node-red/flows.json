@@ -8,6 +8,167 @@
         "env": []
     },
     {
+        "id": "6ee197929c84bcbf",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "140b9983bf516639",
+        "type": "ui_tab",
+        "name": "TABBLAD 1",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "f3034e877877da92",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "c0656ca485286bde",
+        "type": "ui_group",
+        "name": "monitor",
+        "tab": "140b9983bf516639",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "serialcfg",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM3",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "tab1",
+        "type": "ui_tab",
+        "name": "Live Workout",
+        "icon": "dashboard",
+        "order": 1
+    },
+    {
+        "id": "grp1",
+        "type": "ui_group",
+        "name": "Monitor",
+        "tab": "tab1",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
         "id": "in1",
         "type": "serial in",
         "z": "3ea432cfd51d8837",
@@ -28,11 +189,17 @@
         "name": "Validate + split",
         "func": "// Verwacht formaat: D:230;T:0;P:512;W:55;R:3\nconst re = /^D:(\\d{1,4});T:([01]);P:(\\d{1,4});W:(\\d{1,3});R:(\\d{1,4})$/;\nconst m = re.exec(String(msg.payload).trim());\nif (!m) return null; // ongeldig bericht wordt genegeerd\nreturn [\n  {payload: Number(m[1])},\n  {payload: Number(m[2])},\n  {payload: Number(m[3])},\n  {payload: Number(m[4])},\n  {payload: Number(m[5])}\n];",
         "outputs": 5,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
         "x": 600,
         "y": 300,
         "wires": [
             [
-                "chart1"
+                "chart1",
+                "aa889df93085d5d5"
             ],
             [
                 "txtTilt",
@@ -186,7 +353,7 @@
         "id": "5cb2653fe75b609d",
         "type": "ui_text",
         "z": "3ea432cfd51d8837",
-        "group": "c0656ca485286bde",
+        "group": "grp1",
         "order": 1,
         "width": 0,
         "height": 0,
@@ -204,59 +371,142 @@
         "wires": []
     },
     {
-        "id": "serialcfg",
-        "type": "serial-port",
+        "id": "aa889df93085d5d5",
+        "type": "function",
+        "z": "3ea432cfd51d8837",
+        "name": "min/max/avg",
+        "func": "// Houdt de laatste 50 afstanden bij (rolling window)\nlet buf = context.get('buf') || [];\nbuf.push(msg.payload);\nif (buf.length > 50) buf.shift();\ncontext.set('buf', buf);\n\nconst min = Math.min(...buf);\nconst max = Math.max(...buf);\nconst avg = Math.round(buf.reduce((a, b) => a + b, 0) / buf.length);\n\nreturn [{ payload: min }, { payload: max }, { payload: avg }];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1070,
+        "y": 280,
+        "wires": [
+            [
+                "a5e5790d85084253"
+            ],
+            [
+                "b8b22b2dce537842"
+            ],
+            [
+                "4d8f4718fc06b81d"
+            ]
+        ]
+    },
+    {
+        "id": "a5e5790d85084253",
+        "type": "ui_text",
+        "z": "3ea432cfd51d8837",
+        "group": "grp1",
+        "order": 2,
+        "width": 0,
+        "height": 0,
         "name": "",
-        "serialport": "COM3",
-        "serialbaud": "9600",
-        "databits": "8",
-        "parity": "none",
-        "stopbits": "1",
-        "waitfor": "",
-        "dtr": "none",
-        "rts": "none",
-        "cts": "none",
-        "dsr": "none",
-        "newline": "\\n",
-        "bin": "false",
-        "out": "char",
-        "addchar": "",
-        "responsetimeout": "10000"
+        "label": "Min(mm)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1300,
+        "y": 260,
+        "wires": []
     },
     {
-        "id": "grp1",
-        "type": "ui_group",
-        "name": "Monitor",
-        "tab": "tab1",
-        "order": 1,
-        "disp": true,
-        "width": "6",
-        "collapse": false
+        "id": "4d8f4718fc06b81d",
+        "type": "ui_text",
+        "z": "3ea432cfd51d8837",
+        "group": "grp1",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "average",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1300,
+        "y": 360,
+        "wires": []
     },
     {
-        "id": "c0656ca485286bde",
-        "type": "ui_group",
-        "name": "monitor",
-        "tab": "140b9983bf516639",
-        "order": 1,
-        "disp": true,
-        "width": "6",
-        "collapse": false,
-        "className": ""
+        "id": "b8b22b2dce537842",
+        "type": "ui_text",
+        "z": "3ea432cfd51d8837",
+        "group": "grp1",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "max(mm)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1300,
+        "y": 300,
+        "wires": []
     },
     {
-        "id": "tab1",
-        "type": "ui_tab",
-        "name": "Live Workout",
-        "icon": "dashboard",
-        "order": 1
+        "id": "d9d64b772835bc33",
+        "type": "inject",
+        "z": "6ee197929c84bcbf",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 180,
+        "wires": [
+            [
+                "a38e8ab12b3f5b3e"
+            ]
+        ]
     },
     {
-        "id": "140b9983bf516639",
-        "type": "ui_tab",
-        "name": "TABBLAD 1",
-        "icon": "dashboard",
-        "disabled": false,
-        "hidden": false
+        "id": "a38e8ab12b3f5b3e",
+        "type": "ui_text",
+        "z": "6ee197929c84bcbf",
+        "group": "c0656ca485286bde",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": true,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 470,
+        "y": 200,
+        "wires": []
     }
 ]
