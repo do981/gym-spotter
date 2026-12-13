@@ -203,7 +203,8 @@
             ],
             [
                 "txtTilt",
-                "28da0feb3b51b043"
+                "28da0feb3b51b043",
+                "7bed93f1b5bf1040"
             ],
             [
                 "txtRaw"
@@ -457,6 +458,197 @@
         "color": "#000000",
         "x": 1300,
         "y": 300,
+        "wires": []
+    },
+    {
+        "id": "7bed93f1b5bf1040",
+        "type": "function",
+        "z": "3ea432cfd51d8837",
+        "name": "alarm",
+        "func": "// Alarm zodra de vorm slecht wordt (T gaat van 0 naar 1)\nconst last = context.get('last') || 0;\ncontext.set('last', msg.payload);\nif (msg.payload === 1 && last === 0) {\n    return { topic: \"Vormalarm\", payload: \"Let op: houd het gewicht vlak!\" };\n}\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1090,
+        "y": 160,
+        "wires": [
+            [
+                "e4cc3c21f0f5f056"
+            ]
+        ]
+    },
+    {
+        "id": "e4cc3c21f0f5f056",
+        "type": "ui_toast",
+        "z": "3ea432cfd51d8837",
+        "position": "top right",
+        "displayTime": "3",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "",
+        "x": 1310,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "7e8a383d55c2e18e",
+        "type": "ui_slider",
+        "z": "3ea432cfd51d8837",
+        "name": "",
+        "label": "onderste punt(mm)",
+        "tooltip": "",
+        "group": "grp1",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "50",
+        "max": "300",
+        "step": "10",
+        "className": "",
+        "x": 790,
+        "y": 560,
+        "wires": [
+            [
+                "72defa6e04241851"
+            ]
+        ]
+    },
+    {
+        "id": "178aa869cb8a8457",
+        "type": "ui_button",
+        "z": "3ea432cfd51d8837",
+        "name": "",
+        "group": "grp1",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset reps",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "RESET",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 850,
+        "y": 620,
+        "wires": [
+            [
+                "1414fe94b0d014f6"
+            ]
+        ]
+    },
+    {
+        "id": "d1033b05ea9da84c",
+        "type": "function",
+        "z": "3ea432cfd51d8837",
+        "name": "function 2",
+        "func": "msg.payload = \"H:\" + msg.payload + \"\\n\";\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1060,
+        "y": 460,
+        "wires": [
+            [
+                "23b681270084873a"
+            ]
+        ]
+    },
+    {
+        "id": "72defa6e04241851",
+        "type": "function",
+        "z": "3ea432cfd51d8837",
+        "name": "function 3",
+        "func": "msg.payload = \"L:\" + msg.payload + \"\\n\";\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1160,
+        "y": 540,
+        "wires": [
+            [
+                "23b681270084873a"
+            ]
+        ]
+    },
+    {
+        "id": "0864ab689127fb54",
+        "type": "ui_slider",
+        "z": "3ea432cfd51d8837",
+        "name": "",
+        "label": "bovenste punt(mm)",
+        "tooltip": "",
+        "group": "grp1",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "100",
+        "max": "500",
+        "step": "10",
+        "className": "",
+        "x": 810,
+        "y": 520,
+        "wires": [
+            [
+                "d1033b05ea9da84c"
+            ]
+        ]
+    },
+    {
+        "id": "1414fe94b0d014f6",
+        "type": "function",
+        "z": "3ea432cfd51d8837",
+        "name": "function 4",
+        "func": "msg.payload = \"RESET\\n\";\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1140,
+        "y": 620,
+        "wires": [
+            [
+                "23b681270084873a"
+            ]
+        ]
+    },
+    {
+        "id": "23b681270084873a",
+        "type": "serial out",
+        "z": "3ea432cfd51d8837",
+        "name": "",
+        "serial": "serialcfg",
+        "x": 1430,
+        "y": 500,
         "wires": []
     },
     {

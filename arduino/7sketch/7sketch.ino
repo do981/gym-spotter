@@ -1,3 +1,12 @@
+
+//extra variabel(tier 2)
+String command = "";
+
+
+
+
+
+
 // ===== Pinnen =====
 const int trigPin = 9;
 const int echoPin = 10;
@@ -76,6 +85,23 @@ void updateLed(bool tilted) {
   digitalWrite(bluePin, LOW);
 }
 
+// Lees commando's van Node-RED: L:120 (lage drempel), H:200 (hoge drempel), RESET
+void readCommands() {
+  if (Serial.available() > 0) {
+    command = Serial.readStringUntil('\n');
+    command.trim();
+
+    if (command.startsWith("L:")) {
+      lowMm = command.substring(2).toInt();
+    } else if (command.startsWith("H:")) {
+      highMm = command.substring(2).toInt();
+    } else if (command == "RESET") {
+      reps = 0;
+      isUp = false;
+    }
+  }
+}
+
 // Stuur één bericht naar Node-RED
 void sendData(int tilt, int raw, int kg) {
   Serial.print("D:");  Serial.print(lastDistance);
@@ -94,11 +120,13 @@ void setup() {
   pinMode(greenPin, OUTPUT);
   pinMode(bluePin, OUTPUT);
   pinMode(buzzerPin, OUTPUT);
+  // zodat het nooit blokeert
+  Serial.setTimeout(20);
 }
 
 void loop() {
   unsigned long now = millis();
-
+  readCommands();
   // Afstand meten elke 50 ms
   if (now - lastMeasure >= 50) {
     lastMeasure = now;
