@@ -15,6 +15,7 @@ wanneer een set te makkelijk is, zodat het gewicht omhoog kan.
 - Potentiometer (gewicht instellen)
 - RGB LED (groen = goede vorm, rood = slechte vorm)
 - Actieve buzzer (piep per rep)
+- Drukknop(pin 4):start nieuwe set en reset de reps
 
 ## Seriele berichten (Arduino -> Node-RED)
 Een regel om de 100 ms:

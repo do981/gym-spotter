@@ -16,7 +16,7 @@ const int redPin = 5;
 const int greenPin = 6;
 const int bluePin = 7;
 const int buzzerPin = 8;
-
+const int buttonPin = 4;
 // ===== Instellingen (later aanpasbaar vanaf het dashboard) =====
 int lowMm = 100;    // onder deze afstand = onderste punt van de rep
 int highMm = 200;   // boven deze afstand = bovenste punt van de rep
@@ -29,6 +29,9 @@ bool isUp = false;       // zijn we boven het hoge punt geweest?
 unsigned long lastMeasure = 0;
 unsigned long lastSend = 0;
 unsigned long beepEnd = 0;  // tijdstip waarop de buzzer stopt
+
+bool lastButtonState = HIGH;     // HIGH = niet ingedrukt (pull-up)
+unsigned long lastButtonTime = 0; // voor debounce
 
 // Meet één keer in mm; geeft 0 terug als er geen echo is
 long readDistanceOnce() {
@@ -111,6 +114,27 @@ void sendData(int tilt, int raw, int kg) {
   Serial.print(";R:"); Serial.println(reps);
 }
 
+// Start een nieuwe set: reps terug naar 0 en een lange piep
+void startNewSet() {
+  reps = 0;
+  isUp = false;
+  startBeep(300);
+}
+
+// Leest de drukknop met debounce, zonder delay()
+void checkButton() {
+  bool state = digitalRead(buttonPin);
+  // knop net ingedrukt (HIGH -> LOW) en minstens 200 ms sinds de vorige druk
+  if (state == LOW && lastButtonState == HIGH && millis() - lastButtonTime > 200) {
+    startNewSet();
+    lastButtonTime = millis();
+  }
+  lastButtonState = state;
+}
+
+
+
+
 void setup() {
   Serial.begin(9600);
   pinMode(trigPin, OUTPUT);
@@ -121,12 +145,19 @@ void setup() {
   pinMode(bluePin, OUTPUT);
   pinMode(buzzerPin, OUTPUT);
   // zodat het nooit blokeert
+  
   Serial.setTimeout(20);
+pinMode(buttonPin, INPUT_PULLUP);
+
+
 }
+
 
 void loop() {
   unsigned long now = millis();
   readCommands();
+ checkButton();
+ 
   // Afstand meten elke 50 ms
   if (now - lastMeasure >= 50) {
     lastMeasure = now;
