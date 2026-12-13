@@ -335,7 +335,7 @@
         "type": "function",
         "z": "3ea432cfd51d8837",
         "name": "function 1",
-        "func": "// Telt hoe vaak de vorm slecht wordt (T gaat van 0 naar 1)\nlet last = context.get('last') || 0;\nlet count = context.get('count') || 0;\nconst t = msg.payload;\n\nif (t === 1 && last === 0) {\n    count++;\n    context.set('count', count);\n    context.set('lastTime', new Date().toLocaleTimeString('nl-BE'));\n}\ncontext.set('last', t);\n\nreturn { payload: count + \" (laatst om \" + (context.get('lastTime') || \"-\") + \")\" };\n\n",
+        "func": "// Reset: herkent het bericht op topic OF op payload\nif (msg.topic === \"reset\" || msg.payload === \"reset\") {\n    context.set('count', 0);\n    context.set('lastTime', null);\n    context.set('last', 1);   // 1 zodat een scheve stand niet meteen opnieuw telt\n    node.status({ fill: \"green\", shape: \"dot\", text: \"reset om \" + new Date().toLocaleTimeString('nl-BE') });\n    return { payload: \"0 (laatst om -)\" };\n}\n\n// Telt hoe vaak de vorm slecht wordt (T gaat van 0 naar 1)\nconst t = Number(msg.payload);\nlet last = context.get('last') || 0;\nlet count = context.get('count') || 0;\n\nif (t === 1 && last === 0) {\n    count++;\n    context.set('count', count);\n    context.set('lastTime', new Date().toLocaleTimeString('nl-BE'));\n}\ncontext.set('last', t);\n\nreturn { payload: count + \" (laatst om \" + (context.get('lastTime') || \"-\") + \")\" };",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -376,7 +376,7 @@
         "type": "function",
         "z": "3ea432cfd51d8837",
         "name": "min/max/avg",
-        "func": "// Houdt de laatste 50 afstanden bij (rolling window)\nlet buf = context.get('buf') || [];\nbuf.push(msg.payload);\nif (buf.length > 50) buf.shift();\ncontext.set('buf', buf);\n\nconst min = Math.min(...buf);\nconst max = Math.max(...buf);\nconst avg = Math.round(buf.reduce((a, b) => a + b, 0) / buf.length);\n\nreturn [{ payload: min }, { payload: max }, { payload: avg }];",
+        "func": "// Reset: buffer leegmaken\nif (msg.topic === \"reset\") {\n    context.set('buf', []);\n    return [{payload: \"-\"}, {payload: \"-\"}, {payload: \"-\"}];\n}\n\n\n\n\n\n// Houdt de laatste 50 afstanden bij (rolling window)\nlet buf = context.get('buf') || [];\nbuf.push(msg.payload);\nif (buf.length > 50) buf.shift();\ncontext.set('buf', buf);\n\nconst min = Math.min(...buf);\nconst max = Math.max(...buf);\nconst avg = Math.round(buf.reduce((a, b) => a + b, 0) / buf.length);\n\nreturn [{ payload: min }, { payload: max }, { payload: avg }];",
         "outputs": 3,
         "timeout": 0,
         "noerr": 0,
@@ -486,7 +486,7 @@
         "z": "3ea432cfd51d8837",
         "position": "top right",
         "displayTime": "3",
-        "highlight": "",
+        "highlight": "#d62728",
         "sendall": true,
         "outputs": 0,
         "ok": "OK",
@@ -650,6 +650,35 @@
         "x": 1430,
         "y": 500,
         "wires": []
+    },
+    {
+        "id": "4d6a886a01d44178",
+        "type": "ui_button",
+        "z": "3ea432cfd51d8837",
+        "name": "",
+        "group": "grp1",
+        "order": 12,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "reset statistieken",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "\"reset\"",
+        "topicType": "msg",
+        "x": 390,
+        "y": 180,
+        "wires": [
+            [
+                "aa889df93085d5d5",
+                "28da0feb3b51b043"
+            ]
+        ]
     },
     {
         "id": "d9d64b772835bc33",
