@@ -58,3 +58,23 @@ Nog te doen.
   uitleg van de omrekeningen. Alle onderdelen zijn door mij zelf aangesloten en
   getest.
   -
+
+
+
+
+
+
+
+
+
+
+## mijn reflectie
+Mijn plan was om iets te maken dat je tijdens het sporten kunt gebruiken, omdat ik zelf graag train. Ik raak tijdens een set vaak de tel kwijt en neem soms een foute houding aan. Het apparaat moest daarom mijn reps tellen en laten zien of ik de beweging goed uitvoer. Dat is gelukt: het telt reps, waarschuwt bij een scheve houding en toont alles live op een dashboard.
+
+Onderweg kreeg ik een paar problemen. Mijn ultrasone sensor bleef eerst 0 tonen in de Serial Monitor, omdat er geen echo terugkwam. Ik haalde de sensor uit het breadboard en verbond hem rechtstreeks met de Arduino. Later zag ik widgets niet op het dashboard omdat ik twee groepen met dezelfde naam had. Ik had ook per ongeluk een tweede Git-repo gemaakt in een submap, waardoor ik alles moest overzetten.
+
+Mijn grootste probleem was dat ik de Arduino niet kende. Ik begon meteen met een AI-assistent die me zei wat ik moest doen, maar zonder de basis te begrijpen liep ik snel vast. Daarom bekeek ik YouTube-video's over elk onderdeel, en daarna ging alles veel soepeler.
+
+Het grootste deel heb ik pas in de laatste dagen gebouwd, dus mijn commits staan dicht bij elkaar. De volgende keer begin ik eerder, commit ik elke week en begrijp ik eerst de onderdelen voordat ik iets aansluit.
+
+Bronnen en tools: Claude (AI) om mijn idee verder uit te werken en bij het debuggen, de Node-RED-flow en de CSS, plus YouTube-video's over de onderdelen en de Arduino-referentie.
